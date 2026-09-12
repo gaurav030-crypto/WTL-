@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Material Management</title>
+</head>
+
+<body>
+
+    <!-- =========================
+         1. TOP BAR
+    ========================== -->
+
+    <header>
+        <h1>Study Material Management</h1>
+    </header>
+
+    <hr>
+
+
+    <!-- =========================
+         2. UPLOAD MATERIAL FORM
+    ========================== -->
+
+    <section>
+
+        <h2>Upload Material</h2>
+
+        <!-- Success message -->
+        <p id="successMessage"></p>
+
+        <form id="materialForm">
+
+            <!-- Title -->
+            <label for="title">Title:</label>
+            <input type="text" id="title" name="title">
+            <span id="titleError"></span>
+            <br><br>
+
+
+            <!-- Subject -->
+            <label for="subject">Subject Name:</label>
+            <input type="text" id="subject" name="subject">
+            <span id="subjectError"></span>
+            <br><br>
+
+
+            <!-- Semester -->
+            <label for="semester">Semester:</label>
+
+            <select id="semester" name="semester">
+
+                <option value="">Select Semester</option>
+
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+
+            </select>
+
+            <span id="semesterError"></span>
+
+            <br><br>
+
+
+            <!-- Material Type -->
+            <label for="materialType">Material Type:</label>
+
+            <select id="materialType" name="materialType">
+
+                <option value="">Select Material Type</option>
+
+                <option value="Notes">Notes</option>
+                <option value="Assignment">Assignment</option>
+                <option value="Question Paper">Question Paper</option>
+                <option value="Reference">Reference Material</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+            <span id="materialTypeError"></span>
+
+            <br><br>
+
+
+            <!-- Uploaded By -->
+            <label for="uploadedBy">Uploaded By:</label>
+
+            <input type="text" id="uploadedBy" name="uploadedBy">
+
+            <span id="uploadedByError"></span>
+
+            <br><br>
+
+
+            <!-- File -->
+            <label for="file">File:</label>
+
+            <input type="file" id="file" name="file" accept=".pdf">
+
+            <span id="fileError"></span>
+
+            <br><br>
+
+
+            <!-- Submit -->
+            <button type="submit" id="submitButton" disabled>
+                Upload Material
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <hr>
+
+
+    <!-- =========================
+         3. MATERIAL LIST TABLE
+    ========================== -->
+
+    <section>
+
+        <h2>Uploaded Materials</h2>
+
+        <table border="1">
+
+            <thead>
+
+                <tr>
+                    <th>Title</th>
+                    <th>Subject</th>
+                    <th>Semester</th>
+                    <th>Type</th>
+                    <th>Uploaded By</th>
+                    <th>File</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody id="materialTableBody">
+
+                <!-- JavaScript will create rows here -->
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+
+    <hr>
+
+
+    <!-- =========================
+         4. EDIT POPUP
+    ========================== -->
+
+    <section id="editPopup" hidden>
+
+        <h2>Edit Material</h2>
+
+        <p id="editSuccessMessage"></p>
+
+        <form id="editForm">
+
+            <!-- Title -->
+
+            <label for="editTitle">
+                Title:
+            </label>
+
+            <input type="text" id="editTitle">
+
+            <span id="editTitleError"></span>
+
+            <br><br>
+
+
+            <!-- Subject -->
+
+            <label for="editSubject">
+                Subject Name:
+            </label>
+
+            <input type="text" id="editSubject">
+
+            <span id="editSubjectError"></span>
+
+            <br><br>
+
+
+            <!-- Semester -->
+
+            <label for="editSemester">
+                Semester:
+            </label>
+
+            <select id="editSemester">
+
+                <option value="">Select Semester</option>
+
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+
+            </select>
+
+            <span id="editSemesterError"></span>
+
+            <br><br>
+
+
+            <!-- Material Type -->
+
+            <label for="editMaterialType">
+                Material Type:
+            </label>
+
+            <select id="editMaterialType">
+
+                <option value="">Select Material Type</option>
+
+                <option value="Notes">Notes</option>
+                <option value="Assignment">Assignment</option>
+                <option value="Question Paper">Question Paper</option>
+                <option value="Reference">Reference Material</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+            <span id="editMaterialTypeError"></span>
+
+            <br><br>
+
+
+            <!-- Uploaded By -->
+
+            <label for="editUploadedBy">
+                Uploaded By:
+            </label>
+
+            <input type="text" id="editUploadedBy">
+
+            <span id="editUploadedByError"></span>
+
+            <br><br>
+
+
+            <!-- File -->
+
+            <label for="editFile">
+                File:
+            </label>
+
+            <input type="file" id="editFile" accept=".pdf">
+
+            <span id="editFileError"></span>
+
+            <br><br>
+
+
+            <button type="submit">
+                Save Changes
+            </button>
+
+            <button type="button" id="cancelEdit">
+                Cancel
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <hr>
+
+
+    <!-- =========================
+         5. DELETE CONFIRMATION
+    ========================== -->
+
+    <section id="deletePopup" hidden>
+
+        <h2>Delete Material</h2>
+
+        <p>
+            Are you sure you want to delete this material?
+        </p>
+
+        <button type="button" id="confirmDelete">
+            Yes, Delete
+        </button>
+
+        <button type="button" id="cancelDelete">
+            Cancel
+        </button>
+
+    </section>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        /*
+        =========================================
+        1. JAVASCRIPT ARRAY
+        =========================================
+
+        This is our temporary "database".
+
+        It exists only in browser memory.
+
+        When the page is refreshed,
+        the data will disappear.
+
+        Task 3 will replace this with
+        a real database.
+        */
+
+        let materials = [
+
+            {
+                id: 1,
+                title: "HTML Notes",
+                subject: "Web Technology",
+                semester: "5",
+                type: "Notes",
+                uploadedBy: "Gaurav",
+                file: "html-notes.pdf"
+            },
+
+            {
+                id: 2,
+                title: "DBMS Assignment",
+                subject: "DBMS",
+                semester: "5",
+                type: "Assignment",
+                uploadedBy: "Rahul",
+                file: "dbms-assignment.pdf"
+            }
+
+        ];
+
+
+        /*
+        =========================================
+        2. GET HTML ELEMENTS
+        =========================================
+        */
+
+        const materialForm =
+            document.getElementById("materialForm");
+
+        const tableBody =
+            document.getElementById("materialTableBody");
+
+        const submitButton =
+            document.getElementById("submitButton");
+
+        const successMessage =
+            document.getElementById("successMessage");
+
+
+        /*
+        =========================================
+        3. RENDER TABLE
+        =========================================
+
+        This function takes data from the
+        JavaScript array and displays it
+        inside the HTML table.
+        */
+
+        function displayMaterials() {
+
+            tableBody.innerHTML = "";
+
+
+            materials.forEach(function(material) {
+
+                const row = document.createElement("tr");
+
+
+                row.innerHTML = `
+
+                    <td>${material.title}</td>
+
+                    <td>${material.subject}</td>
+
+                    <td>${material.semester}</td>
+
+                    <td>${material.type}</td>
+
+                    <td>${material.uploadedBy}</td>
+
+                    <td>${material.file}</td>
+
+                    <td>
+
+                        <button
+                            type="button"
+                            onclick="openEditPopup(${material.id})">
+                            Edit
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="openDeletePopup(${material.id})">
+                            Delete
+                        </button>
+
+                    </td>
+
+                `;
+
+
+                tableBody.appendChild(row);
+
+            });
+
+        }
+
+
+        /*
+        =========================================
+        4. VALIDATION FUNCTION
+        =========================================
+
+        Checks whether the upload form
+        contains valid data.
+        */
+
+        function validateForm() {
+
+            let valid = true;
+
+
+            const title =
+                document.getElementById("title").value.trim();
+
+            const subject =
+                document.getElementById("subject").value.trim();
+
+            const semester =
+                document.getElementById("semester").value;
+
+            const materialType =
+                document.getElementById("materialType").value;
+
+            const uploadedBy =
+                document.getElementById("uploadedBy").value.trim();
+
+            const file =
+                document.getElementById("file").files[0];
+
+
+            /*
+            Clear previous errors
+            */
+
+            document.getElementById("titleError").textContent = "";
+            document.getElementById("subjectError").textContent = "";
+            document.getElementById("semesterError").textContent = "";
+            document.getElementById("materialTypeError").textContent = "";
+            document.getElementById("uploadedByError").textContent = "";
+            document.getElementById("fileError").textContent = "";
+
+
+            /*
+            Title validation
+            */
+
+            if (title === "") {
+
+                document.getElementById("titleError")
+                    .textContent = " Title is required.";
+
+                valid = false;
+            }
+
+
+            /*
+            Subject validation
+            */
+
+            if (subject === "") {
+
+                document.getElementById("subjectError")
+                    .textContent = " Subject is required.";
+
+                valid = false;
+            }
+
+
+            /*
+            Semester validation
+            */
+
+            if (semester === "") {
+
+                document.getElementById("semesterError")
+                    .textContent = " Please select semester.";
+
+                valid = false;
+            }
+
+
+            /*
+            Material type validation
+            */
+
+            if (materialType === "") {
+
+                document.getElementById("materialTypeError")
+                    .textContent = " Please select material type.";
+
+                valid = false;
+            }
+
+
+            /*
+            Uploaded By validation
+            */
+
+            if (uploadedBy === "") {
+
+                document.getElementById("uploadedByError")
+                    .textContent = " Uploaded By is required.";
+
+                valid = false;
+            }
+
+
+            /*
+            File validation
+            */
+
+            if (!file) {
+
+                document.getElementById("fileError")
+                    .textContent = " PDF file is required.";
+
+                valid = false;
+
+            } else {
+
+                const fileName =
+                    file.name.toLowerCase();
+
+                if (!fileName.endsWith(".pdf")) {
+
+                    document.getElementById("fileError")
+                        .textContent = " Only PDF files are allowed.";
+
+                    valid = false;
+                }
+
+            }
+
+
+            /*
+            Enable / disable submit button
+            */
+
+            submitButton.disabled = !valid;
+
+            return valid;
+
+        }
+
+
+        /*
+        =========================================
+        5. CHECK FORM WHEN USER TYPES
+        =========================================
+        */
+
+        materialForm.addEventListener("input", function() {
+
+            validateForm();
+
+        });
+
+
+        /*
+        =========================================
+        6. SUBMIT NEW MATERIAL
+        =========================================
+        */
+
+        materialForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+
+            if (!validateForm()) {
+
+                return;
+
+            }
+
+
+            const title =
+                document.getElementById("title").value.trim();
+
+            const subject =
+                document.getElementById("subject").value.trim();
+
+            const semester =
+                document.getElementById("semester").value;
+
+            const materialType =
+                document.getElementById("materialType").value;
+
+            const uploadedBy =
+                document.getElementById("uploadedBy").value.trim();
+
+            const file =
+                document.getElementById("file").files[0];
+
+
+            /*
+            Create new object
+            */
+
+            const newMaterial = {
+
+                id: Date.now(),
+
+                title: title,
+
+                subject: subject,
+
+                semester: semester,
+
+                type: materialType,
+
+                uploadedBy: uploadedBy,
+
+                file: file.name
+
+            };
+
+
+            /*
+            Add object to array
+            */
+
+            materials.push(newMaterial);
+
+
+            /*
+            Refresh table
+            */
+
+            displayMaterials();
+
+
+            /*
+            Show success message
+            */
+
+            showSuccess("Material uploaded successfully!");
+
+
+            /*
+            Reset form
+            */
+
+            materialForm.reset();
+
+            submitButton.disabled = true;
+
+        });
+
+
+        /*
+        =========================================
+        7. SUCCESS MESSAGE
+        =========================================
+        */
+
+        function showSuccess(message) {
+
+            successMessage.textContent = message;
+
+            setTimeout(function() {
+
+                successMessage.textContent = "";
+
+            }, 3000);
+
+        }
+
+
+        /*
+        =========================================
+        8. EDIT VARIABLES
+        =========================================
+        */
+
+        let editingId = null;
+
+
+        const editPopup =
+            document.getElementById("editPopup");
+
+        const editForm =
+            document.getElementById("editForm");
+
+
+        /*
+        =========================================
+        9. OPEN EDIT POPUP
+        =========================================
+        */
+
+        function openEditPopup(id) {
+
+            editingId = id;
+
+
+            const material =
+                materials.find(function(item) {
+
+                    return item.id === id;
+
+                });
+
+
+            if (!material) {
+
+                return;
+
+            }
+
+
+            /*
+            Fill popup with existing data
+            */
+
+            document.getElementById("editTitle").value =
+                material.title;
+
+            document.getElementById("editSubject").value =
+                material.subject;
+
+            document.getElementById("editSemester").value =
+                material.semester;
+
+            document.getElementById("editMaterialType").value =
+                material.type;
+
+            document.getElementById("editUploadedBy").value =
+                material.uploadedBy;
+
+
+            /*
+            Show popup
+            */
+
+            editPopup.hidden = false;
+
+        }
+
+
+        /*
+        =========================================
+        10. SAVE EDITED MATERIAL
+        =========================================
+        */
+
+        editForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+
+            const title =
+                document.getElementById("editTitle").value.trim();
+
+            const subject =
+                document.getElementById("editSubject").value.trim();
+
+            const semester =
+                document.getElementById("editSemester").value;
+
+            const materialType =
+                document.getElementById("editMaterialType").value;
+
+            const uploadedBy =
+                document.getElementById("editUploadedBy").value.trim();
+
+            const file =
+                document.getElementById("editFile").files[0];
+
+
+            /*
+            Validation
+            */
+
+            let valid = true;
+
+
+            document.getElementById("editTitleError").textContent = "";
+            document.getElementById("editSubjectError").textContent = "";
+            document.getElementById("editSemesterError").textContent = "";
+            document.getElementById("editMaterialTypeError").textContent = "";
+            document.getElementById("editUploadedByError").textContent = "";
+            document.getElementById("editFileError").textContent = "";
+
+
+            if (title === "") {
+
+                document.getElementById("editTitleError")
+                    .textContent = " Title is required.";
+
+                valid = false;
+
+            }
+
+
+            if (subject === "") {
+
+                document.getElementById("editSubjectError")
+                    .textContent = " Subject is required.";
+
+                valid = false;
+
+            }
+
+
+            if (semester === "") {
+
+                document.getElementById("editSemesterError")
+                    .textContent = " Please select semester.";
+
+                valid = false;
+
+            }
+
+
+            if (materialType === "") {
+
+                document.getElementById("editMaterialTypeError")
+                    .textContent = " Please select material type.";
+
+                valid = false;
+
+            }
+
+
+            if (uploadedBy === "") {
+
+                document.getElementById("editUploadedByError")
+                    .textContent = " Uploaded By is required.";
+
+                valid = false;
+
+            }
+
+
+            /*
+            File is optional during edit.
+
+            If user selects a new file,
+            it must be PDF.
+            */
+
+            if (file) {
+
+                if (!file.name.toLowerCase().endsWith(".pdf")) {
+
+                    document.getElementById("editFileError")
+                        .textContent = " Only PDF files are allowed.";
+
+                    valid = false;
+
+                }
+
+            }
+
+
+            if (!valid) {
+
+                return;
+
+            }
+
+
+            /*
+            Find material in array
+            */
+
+            const material =
+                materials.find(function(item) {
+
+                    return item.id === editingId;
+
+                });
+
+
+            if (!material) {
+
+                return;
+
+            }
+
+
+            /*
+            Update values
+            */
+
+            material.title = title;
+
+            material.subject = subject;
+
+            material.semester = semester;
+
+            material.type = materialType;
+
+            material.uploadedBy = uploadedBy;
+
+
+            /*
+            Update file only if
+            user selected a new file.
+            */
+
+            if (file) {
+
+                material.file = file.name;
+
+            }
+
+
+            /*
+            Refresh table
+            */
+
+            displayMaterials();
+
+
+            /*
+            Hide popup
+            */
+
+            editPopup.hidden = true;
+
+
+            /*
+            Show success message
+            */
+
+            showSuccess("Material updated successfully!");
+
+
+            editForm.reset();
+
+        });
+
+
+        /*
+        =========================================
+        11. CANCEL EDIT
+        =========================================
+        */
+
+        document.getElementById("cancelEdit")
+            .addEventListener("click", function() {
+
+                editPopup.hidden = true;
+
+                editForm.reset();
+
+            });
+
+
+        /*
+        =========================================
+        12. DELETE VARIABLES
+        =========================================
+        */
+
+        const deletePopup =
+            document.getElementById("deletePopup");
+
+        let deleteId = null;
+
+
+        /*
+        =========================================
+        13. OPEN DELETE POPUP
+        =========================================
+        */
+
+        function openDeletePopup(id) {
+
+            deleteId = id;
+
+            deletePopup.hidden = false;
+
+        }
+
+
+        /*
+        =========================================
+        14. CONFIRM DELETE
+        =========================================
+        */
+
+        document.getElementById("confirmDelete")
+            .addEventListener("click", function() {
+
+
+                /*
+                Remove material from array
+                */
+
+                materials =
+                    materials.filter(function(material) {
+
+                        return material.id !== deleteId;
+
+                    });
+
+
+                /*
+                Refresh table
+                */
+
+                displayMaterials();
+
+
+                /*
+                Hide popup
+                */
+
+                deletePopup.hidden = true;
+
+
+                /*
+                Success message
+                */
+
+                showSuccess("Material deleted successfully!");
+
+            });
+
+
+        /*
+        =========================================
+        15. CANCEL DELETE
+        =========================================
+        */
+
+        document.getElementById("cancelDelete")
+            .addEventListener("click", function() {
+
+                deletePopup.hidden = true;
+
+                deleteId = null;
+
+            });
+
+
+        /*
+        =========================================
+        16. INITIAL TABLE LOAD
+        =========================================
+        */
+
+        displayMaterials();
+
+    </script>
+
+</body>
+
+</html>
